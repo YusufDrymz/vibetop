@@ -49,7 +49,7 @@ var demoSpecs = []demoSpec{
 		agent.Usage{Input: 22_000, Output: 18_000, CacheRead: 640_000, CacheWrite: 55_000}, 800, 1.2},
 	{"d6", agent.KindClaude, "auth-service", "Write integration tests for token rotation", "claude-opus-5-5", agent.StateIdle, "", 2*time.Hour + 5*time.Minute, 4*time.Minute + 20*time.Second,
 		agent.Usage{Input: 190_000, Output: 120_000, CacheRead: 9_100_000, CacheWrite: 610_000}, 0, 1.2},
-	{"d7", agent.KindCodex, "notes-cli", "Add a --json flag to the export command", "gpt-5-codex", agent.StateIdle, "", 55 * time.Minute, 12*time.Minute + 3*time.Second,
+	{"d7", agent.KindGemini, "notes-cli", "Add a --json flag to the export command", "gemini-3-pro", agent.StateIdle, "", 55 * time.Minute, 12*time.Minute + 3*time.Second,
 		agent.Usage{Input: 88_000, Output: 14_000, CacheRead: 300_000}, 0, 1.4},
 	{"d8", agent.KindClaude, "blog-site", "Fix the RSS feed date format", "claude-opus-5-5", agent.StateFinished, "", 5 * time.Hour, 3*time.Hour + 40*time.Minute,
 		agent.Usage{Input: 30_000, Output: 22_000, CacheRead: 780_000, CacheWrite: 70_000}, 0, 1.1},
@@ -91,6 +91,9 @@ func (d *DemoSource) Scan(_ context.Context, _ time.Time, now time.Time) ([]agen
 
 // demoPath returns a realistic session file path for the agent kind.
 func demoPath(kind agent.Kind, repo, id string) string {
+	if kind == agent.KindGemini {
+		return "~/.gemini/tmp/" + repo + "/chats/session-" + id + ".jsonl"
+	}
 	if kind == agent.KindCodex {
 		return "~/.codex/sessions/2026/12/18/rollout-" + id + ".jsonl"
 	}

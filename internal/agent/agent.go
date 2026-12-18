@@ -13,6 +13,7 @@ type Kind string
 const (
 	KindClaude Kind = "claude"
 	KindCodex  Kind = "codex"
+	KindGemini Kind = "gemini"
 )
 
 // State is the derived live state of a session.

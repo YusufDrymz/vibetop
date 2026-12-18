@@ -7,6 +7,7 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 
 	"github.com/YusufDrymz/vibetop/internal/agent"
+	"github.com/YusufDrymz/vibetop/internal/notify"
 )
 
 type tickMsg time.Time
@@ -33,6 +34,10 @@ type Model struct {
 	now          time.Time
 	width        int
 	height       int
+
+	sender    func(title, body string) error // nil disables notifications
+	prevState map[string]agent.State
+	scanned   bool
 }
 
 // New creates a model that scans the given sources, looking back `since`.
@@ -45,6 +50,12 @@ func New(sources []agent.Source, since time.Duration) Model {
 		width:   120,
 		height:  32,
 	}
+}
+
+// WithNotify enables desktop notifications using the given sender.
+func (m Model) WithNotify(send func(title, body string) error) Model {
+	m.sender = send
+	return m
 }
 
 func (m Model) Init() tea.Cmd {
@@ -90,10 +101,32 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.err = msg.err
 		m.all = msg.sessions
 		m.rebuild()
+		return m, m.notifyCmd(msg.sessions)
 	case tea.KeyMsg:
 		return m.handleKey(msg)
 	}
 	return m, nil
+}
+
+// notifyCmd tracks state changes and returns a cmd that sends notifications
+// for sessions that just entered waiting.
+func (m *Model) notifyCmd(curr []agent.Session) tea.Cmd {
+	hits := notify.Transitions(m.prevState, curr, !m.scanned)
+	m.scanned = true
+	m.prevState = make(map[string]agent.State, len(curr))
+	for _, s := range curr {
+		m.prevState[s.ID] = s.State
+	}
+	if m.sender == nil || len(hits) == 0 {
+		return nil
+	}
+	send := m.sender
+	return func() tea.Msg {
+		for _, s := range hits {
+			_ = send("vibetop", notify.Body(s))
+		}
+		return nil
+	}
 }
 
 func (m Model) handleKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {

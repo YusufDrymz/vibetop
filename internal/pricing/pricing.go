@@ -43,6 +43,9 @@ var table = map[string]price{
 	"claude-3-5-haiku":  {0.80, 4, 0.08, 1.60},
 
 	// OpenAI. No separate cache write charge.
+	// gpt-6.2-sol: Standard tier, short context (<272K input), from
+	// developers.openai.com/api/docs/models/gpt-6.2-sol (2026-12).
+	"gpt-6.2-sol": {2, 10, 0.10, 2.50},
 	"gpt-5":       {1.25, 10, 0.125, 0},
 	"gpt-5-mini":  {0.25, 2, 0.025, 0},
 	"gpt-5-nano":  {0.05, 0.40, 0.005, 0},
@@ -52,6 +55,16 @@ var table = map[string]price{
 	"codex-mini":  {1.50, 6, 0.375, 0},
 	"codex":       {1.25, 10, 0.125, 0}, // estimate for other codex variants
 	"o4-mini":     {1.10, 4.40, 0.275, 0},
+
+	// Google Gemini, list prices for prompts <= 200k tokens, from
+	// https://ai.google.dev/gemini-api/docs/pricing (recalled, not re-checked
+	// against the live page: all entries are estimates). Thinking tokens are
+	// billed as output. No separate cache write charge (storage is hourly).
+	"gemini-3-pro":          {2, 12, 0.20, 0},
+	"gemini-3-flash":        {0.50, 3, 0.05, 0},
+	"gemini-2.5-pro":        {1.25, 10, 0.125, 0},
+	"gemini-2.5-flash":      {0.30, 2.50, 0.03, 0},
+	"gemini-2.5-flash-lite": {0.10, 0.40, 0.01, 0},
 }
 
 // Cost returns the estimated USD cost of usage for model, and false when the

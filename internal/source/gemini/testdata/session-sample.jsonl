@@ -1,0 +1,7 @@
+{"sessionId":"11111111-2222-3333-4444-555555555555","projectHash":"0123abcd","startTime":"2026-12-12T10:00:00.000Z","lastUpdated":"2026-12-12T10:00:00.000Z","kind":"main"}
+{"id":"m1","timestamp":"2026-12-12T10:00:01.000Z","type":"user","content":[{"text":"fix the   failing test in parser.go"}]}
+{"$set":{"lastUpdated":"2026-12-12T10:00:01.000Z"}}
+{"id":"m2","timestamp":"2026-12-12T10:00:05.000Z","type":"gemini","content":"I'll read the file first.","thoughts":[],"tokens":{"input":1000,"output":50,"cached":400,"thoughts":30,"tool":10,"total":1090},"model":"gemini-2.5-pro","toolCalls":[{"id":"t1","name":"read_file","args":{"file_path":"parser.go"},"status":"success","timestamp":"2026-12-12T10:00:06.000Z"}]}
+{"$patch":{"id":"m2","toolCalls":[{"id":"t1","result":[{"functionResponse":{"id":"t1","name":"read_file","response":{"output":"package x"}}}]}]}}
+{"id":"m3","timestamp":"2026-12-12T10:00:10.000Z","type":"gemini","content":"","tokens":{"input":2000,"output":80,"cached":1000,"thoughts":20,"tool":0,"total":2100},"model":"gemini-2.5-pro","toolCalls":[{"id":"t2","name":"run_shell_command","args":{"command":"go test ./..."},"status":"awaiting_approval","timestamp":"2026-12-12T10:00:10.000Z"}]}
+{"$set":{"lastUpdated":"2026-12-12T10:00:10.000Z"}}

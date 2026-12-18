@@ -21,6 +21,7 @@ func TestCost(t *testing.T) {
 		{"claude-opus-4-1-20250805", 15 + 75 + 1.5 + 30, true},
 		{"claude-opus-4-5-20251101", 5 + 25 + 0.5 + 10, true},
 		{"claude-haiku-4-5", 1 + 5 + 0.1 + 2, true},
+		{"gpt-6.2-sol", 2 + 10 + 0.10 + 2.50, true},
 		{"gpt-5-mini", 0.25 + 2 + 0.025, true},
 		{"gpt-5-codex", 1.25 + 10 + 0.125, true},
 		{"openai/gpt-5", 1.25 + 10 + 0.125, true},

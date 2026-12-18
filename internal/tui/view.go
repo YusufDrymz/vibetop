@@ -133,8 +133,11 @@ func cellStyle(c column, s agent.Session) lipgloss.Style {
 	case colState:
 		return st
 	case colAgent:
-		if s.Kind == agent.KindCodex {
+		switch s.Kind {
+		case agent.KindCodex:
 			return lipgloss.NewStyle().Foreground(lipgloss.Color("111"))
+		case agent.KindGemini:
+			return lipgloss.NewStyle().Foreground(lipgloss.Color("141"))
 		}
 		return lipgloss.NewStyle().Foreground(lipgloss.Color("216"))
 	case colProject:

@@ -2,7 +2,7 @@
 
 **htop for your AI coding agents.**
 
-See every Claude Code and Codex session on your machine in one live terminal view: which agent is working, which one is stuck waiting for your approval, and how many tokens each one is burning.
+See every Claude Code, Codex and Gemini CLI session on your machine in one live terminal view: which agent is working, which one is stuck waiting for your approval, and how many tokens each one is burning.
 
 ![vibetop demo](docs/demo.gif)
 
@@ -16,7 +16,8 @@ vibetop puts all of them on one screen and sorts the ones waiting for you to the
 
 ## Features
 
-- **Live session list** for Claude Code and Codex CLI, refreshed every second
+- **Live session list** for Claude Code, Codex CLI and Gemini CLI, refreshed every second
+- **Desktop notification** when an agent starts waiting for your approval (`--notify=false` to turn off)
 - **State per session:** `waiting` (a tool call is pending, usually your approval), `working`, `idle`, `finished`
 - **Tokens and estimated cost** per session, plus today's total
 - **Detail pane:** working directory, pending tool, usage breakdown (input, output, cache read, cache write)
@@ -59,6 +60,7 @@ vibetop --demo       # fake data, try the UI without any agent installed
 | --- | --- |
 | Claude Code | `~/.claude/projects/*/*.jsonl` |
 | Codex CLI | `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl` |
+| Gemini CLI | `~/.gemini/tmp/*/chats/session-*.jsonl` |
 
 State is inferred from the transcript: a tool call without a result for more than a few seconds means the agent is waiting on you; fresh output means it is working; a completed turn means it is idle; 30 minutes of silence means it is finished.
 
@@ -66,9 +68,7 @@ Costs are **estimates** from a built-in price table and may lag behind provider 
 
 ## Roadmap
 
-- Gemini CLI and other agents
 - Jump to the session's terminal
-- Desktop notification when an agent starts waiting
 - Daily and weekly cost history
 
 Contributions are welcome. Adding a new agent means implementing one small interface in `internal/agent`.
@@ -83,7 +83,7 @@ MIT
 
 **AI coding agent'ların için htop.**
 
-Makinendeki bütün Claude Code ve Codex oturumlarını tek bir canlı terminal ekranında gör: hangi agent çalışıyor, hangisi onayını bekliyor, hangisi ne kadar token yakıyor.
+Makinendeki bütün Claude Code, Codex ve Gemini CLI oturumlarını tek bir canlı terminal ekranında gör: hangi agent çalışıyor, hangisi onayını bekliyor, hangisi ne kadar token yakıyor.
 
 ### Neden
 
@@ -93,7 +93,8 @@ vibetop hepsini tek ekrana koyar ve seni bekleyenleri en üste taşır.
 
 ### Özellikler
 
-- Claude Code ve Codex CLI için her saniye yenilenen **canlı oturum listesi**
+- Claude Code, Codex CLI ve Gemini CLI için her saniye yenilenen **canlı oturum listesi**
+- Bir agent onayını beklemeye başlayınca **masaüstü bildirimi** (kapatmak için `--notify=false`)
 - **Oturum durumu:** `waiting` (bekleyen bir tool çağrısı var, genelde senin onayın), `working`, `idle`, `finished`
 - Oturum başına **token ve tahmini maliyet**, ayrıca günün toplamı
 - **Ayrıntı paneli:** çalışma dizini, bekleyen tool, kullanım dökümü
