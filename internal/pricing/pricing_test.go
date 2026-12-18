@@ -14,11 +14,13 @@ func TestCost(t *testing.T) {
 		want  float64
 		ok    bool
 	}{
-		{"claude-sonnet-5-5", 3 + 15 + 0.30 + 3.75, true},
-		{"claude-sonnet-4-20250514", 3 + 15 + 0.30 + 3.75, true},
-		{"claude-opus-4-1-20250805", 15 + 75 + 1.5 + 18.75, true},
-		{"claude-opus-4-5-20251101", 5 + 25 + 0.5 + 6.25, true},
-		{"claude-haiku-4-5", 1 + 5 + 0.1 + 1.25, true},
+		{"claude-sonnet-5-5", 2 + 10 + 0.10 + 4, true},
+		{"claude-opus-5-5", 4 + 20 + 0.20 + 8, true},
+		{"claude-opus-5", 5 + 25 + 0.50 + 10, true},
+		{"claude-sonnet-4-20250514", 3 + 15 + 0.30 + 6, true},
+		{"claude-opus-4-1-20250805", 15 + 75 + 1.5 + 30, true},
+		{"claude-opus-4-5-20251101", 5 + 25 + 0.5 + 10, true},
+		{"claude-haiku-4-5", 1 + 5 + 0.1 + 2, true},
 		{"gpt-5-mini", 0.25 + 2 + 0.025, true},
 		{"gpt-5-codex", 1.25 + 10 + 0.125, true},
 		{"openai/gpt-5", 1.25 + 10 + 0.125, true},

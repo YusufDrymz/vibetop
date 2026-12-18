@@ -20,19 +20,27 @@ type price struct {
 // table maps a model-name prefix to its price. The longest matching prefix
 // wins, so specific entries override family entries.
 var table = map[string]price{
-	// Claude. Cache read is 0.1x input, 5-minute cache write is 1.25x input.
-	"claude-opus-5":   {5, 25, 0.50, 6.25},   // estimate
-	"claude-sonnet-5": {3, 15, 0.30, 3.75},   // estimate
-	"claude-haiku-5":  {1, 5, 0.10, 1.25},    // estimate
-	"claude-fable-5":  {10, 50, 1.00, 12.50}, // estimate
-
-	"claude-opus-4":     {15, 75, 1.50, 18.75}, // Opus 4 / 4.1
-	"claude-opus-4-5":   {5, 25, 0.50, 6.25},
-	"claude-sonnet-4":   {3, 15, 0.30, 3.75},
-	"claude-haiku-4":    {1, 5, 0.10, 1.25}, // Haiku 4.5
-	"claude-3-7-sonnet": {3, 15, 0.30, 3.75},
-	"claude-3-5-sonnet": {3, 15, 0.30, 3.75},
-	"claude-3-5-haiku":  {0.80, 4, 0.08, 1.00},
+	// Claude, Anthropic list prices as of 2026-11. Cache write is priced at
+	// the 1-hour TTL rate (2x input), which is what Claude Code uses.
+	"claude-fable-5-2":  {8, 40, 0.20, 16},
+	"claude-fable-5-1":  {10, 50, 0.25, 20},
+	"claude-fable-5":    {10, 50, 0.25, 20}, // cache read: estimate
+	"claude-opus-5-5":   {4, 20, 0.20, 8},
+	"claude-opus-5":     {5, 25, 0.50, 10},
+	"claude-opus-4-8":   {5, 25, 0.50, 10},
+	"claude-opus-4-7":   {5, 25, 0.50, 10},
+	"claude-opus-4-6":   {5, 25, 0.50, 10},
+	"claude-opus-4-5":   {5, 25, 0.50, 10},
+	"claude-opus-4":     {15, 75, 1.50, 30}, // Opus 4 / 4.1
+	"claude-sonnet-5-5": {2, 10, 0.10, 4},
+	"claude-sonnet-5":   {2, 10, 0.20, 4},
+	"claude-sonnet-4-6": {3, 15, 0.30, 6},
+	"claude-sonnet-4":   {3, 15, 0.30, 6},
+	"claude-haiku-5-5":  {0.10, 0.50, 0.01, 0.20},
+	"claude-haiku-4":    {1, 5, 0.10, 2}, // Haiku 4.5
+	"claude-3-7-sonnet": {3, 15, 0.30, 6},
+	"claude-3-5-sonnet": {3, 15, 0.30, 6},
+	"claude-3-5-haiku":  {0.80, 4, 0.08, 1.60},
 
 	// OpenAI. No separate cache write charge.
 	"gpt-5":       {1.25, 10, 0.125, 0},
