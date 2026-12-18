@@ -26,6 +26,12 @@ vibetop puts all of them on one screen and sorts the ones waiting for you to the
 ## Install
 
 ```sh
+brew install yusufdrymz/tap/vibetop
+```
+
+or with Go:
+
+```sh
 go install github.com/YusufDrymz/vibetop/cmd/vibetop@latest
 ```
 
@@ -97,6 +103,8 @@ vibetop hepsini tek ekrana koyar ve seni bekleyenleri en üste taşır.
 ### Kurulum
 
 ```sh
+brew install yusufdrymz/tap/vibetop
+# ya da
 go install github.com/YusufDrymz/vibetop/cmd/vibetop@latest
 ```
 
