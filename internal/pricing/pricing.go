@@ -57,9 +57,13 @@ var table = map[string]price{
 	"o4-mini":     {1.10, 4.40, 0.275, 0},
 
 	// Google Gemini, list prices for prompts <= 200k tokens, from
-	// https://ai.google.dev/gemini-api/docs/pricing (recalled, not re-checked
-	// against the live page: all entries are estimates). Thinking tokens are
-	// billed as output. No separate cache write charge (storage is hourly).
+	// https://ai.google.dev/gemini-api/docs/pricing, checked 2026-12-18.
+	// Standard tier, prompts up to 200K tokens. Gemini 2.5 rows were not
+	// re-checked. Gemini CLI reports no cache writes, so that column is 0.
+	"gemini-3.1-pro":        {2, 12, 0.20, 0},
+	"gemini-3.1-flash-lite": {0.25, 1.50, 0.025, 0},
+	"gemini-3.7-flash":      {0.75, 3.75, 0.075, 0}, // introductory rate until 2026-12-31; cache read estimate
+	"gemini-3.8-flash":      {0.75, 3.75, 0.075, 0}, // introductory rate until 2026-12-31; cache read estimate
 	"gemini-3-pro":          {2, 12, 0.20, 0},
 	"gemini-3-flash":        {0.50, 3, 0.05, 0},
 	"gemini-2.5-pro":        {1.25, 10, 0.125, 0},
