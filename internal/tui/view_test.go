@@ -1,11 +1,13 @@
 package tui
 
 import (
+	"regexp"
 	"strings"
 	"testing"
 	"time"
 
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/charmbracelet/lipgloss"
 
 	"github.com/YusufDrymz/vibetop/internal/agent"
 )
@@ -72,3 +74,34 @@ func TestKeys(t *testing.T) {
 		t.Errorf("sortMode=%v", m.sortMode)
 	}
 }
+
+func TestWidthsNoOverflow(t *testing.T) {
+	for _, w := range []int{180, 120, 70, 60} {
+		out := demoModel(t, w, 30).View()
+		for i, l := range strings.Split(out, "\n") {
+			if got := lipgloss.Width(l); got > w {
+				t.Errorf("width %d line %d is %d wide: %q", w, i, got, l)
+			}
+		}
+	}
+}
+
+func TestWideNoTitleGap(t *testing.T) {
+	m := demoModel(t, 180, 30)
+	for i, l := range strings.Split(ansiRe.ReplaceAllString(m.View(), ""), "\n") {
+		if strings.Contains(l, "claude-") {
+			if strings.Contains(l, strings.Repeat(" ", 20)) {
+				t.Errorf("line %d has a large gap: %q", i, l)
+			}
+		}
+	}
+}
+
+func TestNarrowDetailAndHelp(t *testing.T) {
+	out := demoModel(t, 50, 30).View()
+	if !strings.Contains(out, "↑↓ move · f finished · s sort · q quit") {
+		t.Error("narrow help should be compact")
+	}
+}
+
+var ansiRe = regexp.MustCompile("\x1b\\[[0-9;]*m")

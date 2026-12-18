@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/charmbracelet/lipgloss"
 
@@ -152,7 +153,11 @@ func cellStyle(c column, s agent.Session) lipgloss.Style {
 }
 
 func (m Model) tableView() string {
-	cols := Layout(m.width)
+	longest := 0
+	for _, r := range m.rows {
+		longest = max(longest, utf8.RuneCountInString(r.Title))
+	}
+	cols := LayoutFit(m.width, longest)
 	var b strings.Builder
 	var hs []string
 	for _, c := range cols {
@@ -193,6 +198,7 @@ func (m Model) rowView(cols []column, s agent.Session, selected bool) string {
 func (m Model) detailView() string {
 	line := dimStyle.Render(strings.Repeat("─", max(0, m.width)))
 	lines := make([]string, 6)
+	extra := ""
 	if m.sel < len(m.rows) {
 		s := m.rows[m.sel]
 		tool := "-"
@@ -200,18 +206,25 @@ func (m Model) detailView() string {
 			tool = stateStyle(agent.StateWaiting).Render(s.PendingTool + " (waiting for approval)")
 		}
 		lines[0] = boldStyle.Render(Truncate(s.Title, m.width))
-		lines[1] = kv("cwd", s.Cwd)
-		lines[2] = kv("path", s.Path)
+		lines[1] = kv("cwd", MiddleTruncate(s.Cwd, m.width-8))
+		lines[2] = kv("path", MiddleTruncate(s.Path, m.width-8))
 		lines[3] = kv("tool", tool)
 		lines[4] = kv("started", fmt.Sprintf("%s (%s ago)   last activity %s ago",
 			s.StartedAt.Format("2006-01-02 15:04"), Age(m.now.Sub(s.StartedAt)), Age(m.now.Sub(s.LastActivity))))
 		u := s.Usage
-		lines[5] = kv("usage", fmt.Sprintf("in %s · out %s · cache read %s · cache write %s · total %s · %s",
-			Tokens(u.Input), Tokens(u.Output), Tokens(u.CacheRead), Tokens(u.CacheWrite), Tokens(u.Total()), Cost(s.CostUSD)))
+		a := fmt.Sprintf("in %s · out %s · cache read %s · cache write %s", Tokens(u.Input), Tokens(u.Output), Tokens(u.CacheRead), Tokens(u.CacheWrite))
+		z := fmt.Sprintf("total %s · %s", Tokens(u.Total()), Cost(s.CostUSD))
+		if 8+utf8.RuneCountInString(a)+3+utf8.RuneCountInString(z) <= m.width {
+			lines[5] = kv("usage", a+" · "+z)
+		} else {
+			lines[5] = kv("usage", a)
+			extra = kv("", z)
+		}
 	}
 	for i, l := range lines {
 		lines[i] = clip(l, m.width)
 	}
+	lines = append(lines, clip(extra, m.width))
 	return line + "\n" + strings.Join(lines, "\n")
 }
 
@@ -233,6 +246,9 @@ func (m Model) helpView() string {
 		fin = "hide finished"
 	}
 	h := fmt.Sprintf("↑/↓ j/k move · f %s · s sort: %s · q quit", fin, m.sortMode)
+	if utf8.RuneCountInString(h) > m.width {
+		h = "↑↓ move · f finished · s sort · q quit"
+	}
 	if m.err != nil {
 		h += "  " + stateStyle(agent.StateWaiting).Render("scan error: "+m.err.Error())
 	}

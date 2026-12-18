@@ -174,8 +174,8 @@ func (m *Model) clamp() {
 	}
 }
 
-// Fixed lines around the table: 2 header + 1 column header + 7 detail + 1 help.
-const chromeLines = 11
+// Fixed lines around the table: 2 header + 1 column header + 8 detail + 1 help.
+const chromeLines = 12
 
 func (m Model) visibleRows() int {
 	return max(3, m.height-chromeLines)

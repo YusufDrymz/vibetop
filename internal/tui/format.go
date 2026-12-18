@@ -206,7 +206,13 @@ var dropOrder = []colID{colModel, colCost, colAgent, colTokens, colProject}
 
 // Layout returns the columns that fit in width, with the title column
 // absorbing all spare space (up to titleMax).
-func Layout(width int) []column {
+func Layout(width int) []column { return LayoutFit(width, titleMax) }
+
+// LayoutFit is Layout with the title column capped at titleWant (the longest
+// title in the data), so spare space becomes trailing slack on the right
+// instead of a gap between TITLE and the next column.
+func LayoutFit(width, titleWant int) []column {
+	titleCap := min(titleMax, max(titleMin, titleWant))
 	cols := fullColumns()
 	for _, drop := range dropOrder {
 		if minWidth(cols) <= width {
@@ -218,8 +224,8 @@ func Layout(width int) []column {
 	for i := range cols {
 		if cols[i].id == colTitle {
 			extra := spare
-			if cols[i].width+extra > titleMax {
-				extra = titleMax - cols[i].width
+			if cols[i].width+extra > titleCap {
+				extra = titleCap - cols[i].width
 			}
 			if extra > 0 {
 				cols[i].width += extra
@@ -249,4 +255,21 @@ func without(cols []column, id colID) []column {
 		}
 	}
 	return out
+}
+
+// MiddleTruncate shortens s to at most w runes, replacing the middle with "…".
+func MiddleTruncate(s string, w int) string {
+	r := []rune(s)
+	if w <= 0 {
+		return ""
+	}
+	if len(r) <= w {
+		return s
+	}
+	if w <= 2 {
+		return Truncate(s, w)
+	}
+	head := (w - 1 + 1) / 2
+	tail := w - 1 - head
+	return string(r[:head]) + "…" + string(r[len(r)-tail:])
 }
